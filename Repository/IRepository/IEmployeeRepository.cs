@@ -6,5 +6,6 @@ namespace TestedApi.Repository.IRepository
     {
         Task<int> AddEmployeeAsync(EmployeeDto employee);
         Task<EmployeeDto> GetEmployeeByIdAsync(int id);
+        Task<bool> DeleteEmployeeAsync(int id);
     }
 }

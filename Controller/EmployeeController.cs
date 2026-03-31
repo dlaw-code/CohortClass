@@ -57,5 +57,16 @@ namespace TestedApi.Controller
 
 
         }
+
+        [HttpDelete("{id}")]
+        public async Task<ActionResult> DeleteEmployee(int id)
+        {
+            var success = await _repository.DeleteEmployeeAsync(id);
+            if (!success)
+            {
+                return NotFound($"Employee with ID {id} not found.");
+            }
+            return NoContent();
+        }
     }
 }
